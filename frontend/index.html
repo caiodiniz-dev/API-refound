@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <title>Refund</title>
+</head>
+
+<body>
+  <main class="main-wrap">
+    <header class="header-wrap">
+      <img src="img/logo.svg" alt="Refund logo" class="logo" />
+      <div id="user-area" class="user-area hide">
+        <img id="user-avatar" class="user-avatar" src="https://i.pravatar.cc/40?u=refund" alt="Avatar do usuário" />
+        <span id="user-name"></span>
+        <div id="user-menu" class="user-menu hide">
+          <button id="logout-btn" type="button" class="logout-menu-btn">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <section id="auth-screen" class="auth-screen">
+      <div class="card auth-card">
+        <h1>Bem-vindo ao Refund</h1>
+        <p>Faça login ou cadastre-se para começar a registrar suas despesas.</p>
+
+        <div class="tabs">
+          <button id="tab-login" class="tab active" type="button">Login</button>
+          <button id="tab-register" class="tab" type="button">Cadastro</button>
+        </div>
+
+        <form id="login-form" class="auth-form">
+          <label>
+            Email
+            <input type="email" id="login-email" required autocomplete="username" />
+          </label>
+          <label>
+            Senha
+            <input type="password" id="login-password" required autocomplete="current-password" minlength="6" />
+          </label>
+          <button type="submit" class="primary-btn">Entrar</button>
+        </form>
+
+        <form id="register-form" class="auth-form hide">
+          <label>
+            Nome
+            <input type="text" id="register-name" required minlength="2" />
+          </label>
+          <label>
+            Email
+            <input type="email" id="register-email" required autocomplete="email" />
+          </label>
+          <label>
+            Senha
+            <input type="password" id="register-password" required minlength="6" autocomplete="new-password" />
+          </label>
+          <label>
+            Confirmar senha
+            <input type="password" id="register-password-confirm" required minlength="6" />
+          </label>
+          <button type="submit" class="primary-btn">Cadastrar</button>
+        </form>
+
+        <p id="auth-message" class="message"></p>
+      </div>
+    </section>
+
+    <section id="app-screen" class="app-screen hide">
+      <div class="card">
+        <h1>Solicitação de reembolso</h1>
+        <p>Informe os dados e clique em adicionar. A despesa será salva localmente e no servidor.</p>
+
+        <form id="expense-form" autocomplete="off">
+          <fieldset>
+            <legend>Nome da solicitação</legend>
+            <input type="text" id="expense" name="expense" required />
+          </fieldset>
+
+          <div class="inputs-row">
+            <fieldset>
+              <legend>Categoria</legend>
+              <select id="category" name="category" required>
+                <option value="" disabled selected hidden>Selecione</option>
+                <option value="food">Alimentação</option>
+                <option value="accomodation">Hospedagem</option>
+                <option value="services">Serviços</option>
+                <option value="transports">Transporte</option>
+                <option value="others">Outros</option>
+              </select>
+            </fieldset>
+
+            <fieldset>
+              <legend>Valor da despesa</legend>
+              <input type="text" name="amount" id="amount" placeholder="R$ 0,00" required />
+            </fieldset>
+          </div>
+
+          <button type="submit" class="primary-btn">Adicionar despesa</button>
+          <p id="expense-message" class="message"></p>
+        </form>
+      </div>
+
+      <aside class="card">
+        <header>
+          <p>
+            Minhas solicitações <i>&bullet;</i>
+            <span id="expense-count">0 despesas</span>
+          </p>
+          <h2><small>R$</small><span id="expense-total">0,00</span></h2>
+        </header>
+
+        <ul id="expense-list"></ul>
+      </aside>
+    </section>
+  </main>
+  <script src="main.js"></script>
+</body>
+
+</html>
